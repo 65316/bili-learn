@@ -1,0 +1,13 @@
+# 登录凭证（绝不提交）
+credential.json
+*.json
+
+# Python
+__pycache__/
+*.pyc
+
+# 二维码临时图
+bili_qr.png
+
+# 下载的字幕（个人学习内容，不上传）
+B站字幕/
