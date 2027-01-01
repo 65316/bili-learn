@@ -10,6 +10,7 @@
 import argparse
 import asyncio
 import json
+import os
 import re
 import sys
 import time
@@ -19,12 +20,16 @@ from pathlib import Path
 
 sys.stdout.reconfigure(encoding="utf-8")
 
-sys.path.insert(0, r"C:\Users\luo\AppData\Roaming\uv\tools\bilibili-cli\Lib\site-packages")
+try:
+    import aiohttp
+    from bilibili_api import Credential, search, user, video
+except ImportError as e:
+    print("缺少依赖：", e)
+    print("请先安装（见 README「安装」）：pip install bilibili-api-python aiohttp qrcode pillow")
+    sys.exit(1)
 
-import aiohttp
-from bilibili_api import Credential, search, user, video
-
-BASE_DIR = Path.home() / "Desktop" / "B站字幕"          # 主存放：桌面
+# 输出目录：默认放在桌面\B站字幕，可用环境变量 BILI_LEARN_OUT 覆盖
+BASE_DIR = Path(os.environ.get("BILI_LEARN_OUT") or (Path.home() / "Desktop" / "B站字幕"))
 BACKUP_BASE = Path(__file__).parent / "B站字幕"          # 备份：项目目录
 CRED_FILE = Path.home() / ".bilibili-cli" / "credential.json"
 
@@ -134,14 +139,49 @@ def clean_title(t: str) -> str:
     return re.sub(r"<[^>]+>", "", t or "").strip()
 
 
-def do_search(keyword: str, max_n: int = 8):
-    res = asyncio.run(search.search_by_type(keyword, search.SearchObjectType.VIDEO, page_size=max_n))
-    items = res.get("result", [])
-    print(f"共 {res.get('numResults', '?')} 个结果，展示前 {len(items)} 个：\n")
+def fmt_count(n) -> str:
+    try:
+        n = int(n)
+    except (TypeError, ValueError):
+        return str(n)
+    if n >= 100000000:
+        return f"{n / 100000000:.1f}亿"
+    if n >= 10000:
+        return f"{n / 10000:.1f}万"
+    return str(n)
+
+
+ORDER_LABEL = {"click": "最多播放", "totalrank": "综合", "dm": "最多弹幕", "pubdate": "最新", "stow": "最多收藏"}
+
+
+def do_search(keyword: str, max_n: int = 10, order: str = "click"):
+    """搜索 B 站视频，默认按最多播放（click）排序。展示 排名/标题/UP主/时长/播放/BV号。"""
+    order_map = {
+        "click": search.OrderVideo.CLICK,
+        "totalrank": search.OrderVideo.TOTALRANK,
+        "dm": search.OrderVideo.DM,
+        "pubdate": search.OrderVideo.PUBDATE,
+        "stow": search.OrderVideo.STOW,
+    }
+    res = asyncio.run(
+        search.search_by_type(
+            keyword,
+            search.SearchObjectType.VIDEO,
+            page_size=max_n,
+            order_type=order_map.get(order, search.OrderVideo.CLICK),
+        )
+    )
+    raw = res.get("result", [])
+    drop = [it for it in raw if not it.get("bvid")]
+    items = [it for it in raw if it.get("bvid")]
+    print(f"关键词「{keyword}」· 排序：{ORDER_LABEL.get(order, order)} · 命中 {res.get('numResults', '?')} 个")
+    if drop:
+        print(f"（另有 {len(drop)} 条课程卡片无 BV 号、不能抓字幕，已略）")
+    print(f"展示前 {len(items)} 个：\n")
     for i, it in enumerate(items, 1):
-        print(f"[{i}] {clean_title(it.get('title',''))}")
-        print(f"    UP主: {it.get('author','')} | 播放: {it.get('play','')} | 时长: {it.get('duration','')}")
-        print(f"    BV号: {it.get('bvid','')}")
+        print(f"[{i}] {clean_title(it.get('title', ''))}")
+        print(f"    UP主: {it.get('author', '')} | 时长: {it.get('duration', '')} | 播放: {fmt_count(it.get('play', 0))}")
+        print(f"    BV号: {it.get('bvid', '')}")
         print()
 
 
@@ -208,6 +248,21 @@ def do_download(bvid: str, p_range: str, title_hint: str = ""):
     asyncio.run(run())
 
 
+def do_download_many(bvids: list, p_range: str, title_hint: str = ""):
+    """一次下多个 BV（每个建自己的目录；多 BV 时 --title 不用，用视频标题）"""
+    if not bvids:
+        print("未给 BV 号")
+        return
+    for i, bv in enumerate(bvids, 1):
+        if len(bvids) > 1:
+            print(f"\n===== [{i}/{len(bvids)}] {bv} =====")
+        try:
+            do_download(bv, p_range, title_hint if len(bvids) == 1 else "")
+        except Exception as e:
+            print(f"{bv} 失败: {e}")
+    print("\n全部完成（失败的条目见上）。")
+
+
 # ---------------- 主入口 ----------------
 
 def main():
@@ -222,13 +277,15 @@ def main():
 
     p_search = sub.add_parser("search", help="搜索视频")
     p_search.add_argument("keyword")
-    p_search.set_defaults(fn=lambda a: do_search(a.keyword))
+    p_search.add_argument("--n", type=int, default=10, help="展示条数（默认 10）")
+    p_search.add_argument("--order", default="click", choices=list(ORDER_LABEL), help="排序：click=最多播放（默认）/totalrank=综合/dm=最多弹幕/pubdate=最新/stow=最多收藏")
+    p_search.set_defaults(fn=lambda a: do_search(a.keyword, a.n, a.order))
 
     p_dl = sub.add_parser("download", help="下载字幕")
-    p_dl.add_argument("bvid")
+    p_dl.add_argument("bvid", nargs="+", help="BV号，可多个：BV1 BV2 ...")
     p_dl.add_argument("--p", default="", help="分P范围，如 1-3")
-    p_dl.add_argument("--title", default="", help="保存目录名（可选）")
-    p_dl.set_defaults(fn=lambda a: do_download(a.bvid, a.p, a.title))
+    p_dl.add_argument("--title", default="", help="保存目录名（仅单 BV 时用）")
+    p_dl.set_defaults(fn=lambda a: do_download_many(a.bvid, a.p, a.title))
 
     args = parser.parse_args()
     args.fn(args)

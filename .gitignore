@@ -5,9 +5,13 @@ credential.json
 # Python
 __pycache__/
 *.pyc
+.venv/
 
 # 二维码临时图
 bili_qr.png
 
-# 下载的字幕（个人学习内容，不上传）
+# 下载的字幕 / 笔记（个人学习内容，不上传）
+scripts/B站字幕/
 B站字幕/
+**/_qa_report.md
+**/_merge_digest.md
