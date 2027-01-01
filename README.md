@@ -59,14 +59,48 @@
 
 ### 方式 A：作为 Skill（推荐）
 
-把本仓库放进你的 skill 目录（目录名 `bili-learn`），重启会话即可：
+**1）拿到 skill**
 
 ```bash
-# Claude Code： ~/.claude/skills/bili-learn/
-# Codex / Cursor / OpenCode 等：各自对应的 skills 目录
+# 一条命令（skills CLI，自动识别 Claude Code / Codex / Cursor / OpenCode 等 70+ 个 agent）
+npx skills add 65316/bili-learn
+
+# 或手动：把仓库克隆到你的 skills 目录（目录名 bili-learn）
+git clone https://github.com/65316/bili-learn.git ~/.claude/skills/bili-learn
 ```
 
-然后直接用日常语言说「**帮我学 XX**」「**用这几个老师整理一份 XX 笔记**」。
+手动放的话，各家 skills 目录：
+
+| Agent | skills 目录 |
+|---|---|
+| Claude Code | `~/.claude/skills/bili-learn/` |
+| Codex / Cursor / OpenCode | 各自的 skills 目录（`npx skills add` 会自动识别） |
+| ZCode | `~/.zcode/skills/bili-learn/` |
+| Qoder | `~/.qoder/skills/bili-learn/` |
+| dsh | `~/.dsh/skills/bili-learn/` |
+| 豆包工作（DoubaoWork） | `<用户目录>/DoubaoWork/skills/bili-learn/` |
+
+**2）先装依赖**（skill 里的脚本要跑）
+
+```bash
+pip install -r requirements.txt
+# 或： uv venv && uv pip install -r requirements.txt
+```
+
+> 依赖没装时脚本会直接提示 `缺少依赖…` 并让你看 README「安装」，不会静默失败。
+
+**3）第一次用：扫码登录**
+
+```bash
+python scripts/bili_learn.py login
+# 屏幕上会显示二维码图片路径 scripts/bili_qr.png，用 B 站 App 扫码
+```
+
+**4）重启会话，然后直接用日常语言说：**
+
+> **帮我学 XX** ｜ **用这几个老师整理一份 XX 笔记**
+
+> ⚠️ 网络连不上 GitHub 时（国内常见）：用代理（如 `git -c http.proxy=http://127.0.0.1:7897 clone ...`）或直接在网页点 Code → Download ZIP。
 
 ### 方式 B：命令行直接跑
 

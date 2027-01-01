@@ -59,14 +59,48 @@ Videos are hard to feed to an AI; **subtitles** are not — they're just a few K
 
 ### A. As a skill (recommended)
 
-Drop the repo into your skills directory (folder name `bili-learn`) and restart the session:
+**1) Get the skill**
 
 ```bash
-# Claude Code:  ~/.claude/skills/bili-learn/
-# Codex / Cursor / OpenCode …: their own skills directories
+# one command (skills CLI — auto-detects Claude Code / Codex / Cursor / OpenCode, 70+ agents)
+npx skills add 65316/bili-learn
+
+# or manually: clone into your skills directory (folder name bili-learn)
+git clone https://github.com/65316/bili-learn.git ~/.claude/skills/bili-learn
 ```
 
-Then just say "**help me learn X**" or "**make one note out of these teachers**".
+Common skills directories:
+
+| Agent | skills dir |
+|---|---|
+| Claude Code | `~/.claude/skills/bili-learn/` |
+| Codex / Cursor / OpenCode | their own skills dirs (`npx skills add` detects them) |
+| ZCode | `~/.zcode/skills/bili-learn/` |
+| Qoder | `~/.qoder/skills/bili-learn/` |
+| dsh | `~/.dsh/skills/bili-learn/` |
+| Doubao Work (豆包工作) | `<home>/DoubaoWork/skills/bili-learn/` |
+
+**2) Install Python deps first** (the skill runs local scripts)
+
+```bash
+pip install -r requirements.txt
+# or: uv venv && uv pip install -r requirements.txt
+```
+
+> Missing deps produce a clear `缺少依赖…` message pointing back to this README — no silent failure.
+
+**3) First run: scan the QR to log in**
+
+```bash
+python scripts/bili_learn.py login
+# it saves a QR image at scripts/bili_qr.png — scan it with the Bilibili app
+```
+
+**4) Restart the session, then just talk:**
+
+> **help me learn X** ｜ **make one note from these teachers**
+
+> ⚠️ If GitHub is unreachable, use a proxy (`git -c http.proxy=http://127.0.0.1:7897 clone ...`) or download the ZIP from the web page.
 
 ### B. Standalone CLI
 

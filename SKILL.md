@@ -2,7 +2,7 @@
 name: bili-learn
 description: B站视频搜索与字幕下载，AI辅助学习用。当用户说「帮我学XX」「学一下XX」或想下载B站视频字幕时使用——五步：①按播放量搜索B站→用户选（可多选）→②下载字幕为md→③检查字幕乱码/完整性→④(可多老师合并取优)按模板写成结构化笔记→⑤小白可读性自检。
 origin: custom
-version: 1.8.0
+version: 1.9.0
 ---
 
 # bili-learn：B站学习字幕工具（五步工作流）
@@ -11,19 +11,30 @@ version: 1.8.0
 
 ## 运行环境（必须遵守）
 
-- **Python**：用装了 `bilibili-api-python`、`aiohttp` 的那个 python（安装见 README「安装」）。
-  先跑 `python -c "import bilibili_api"` 确认能导入；导入不了就按 README 建好环境再来
+- **Python**：用装了 `bilibili-api-python`、`aiohttp` 的那个 python。先跑 `python -c "import bilibili_api"` 确认能导入；导入不了 → `pip install -r requirements.txt`（在 SKILL.md 所在目录跑），或建 venv（见 README「安装」）
 - **编码**：每次运行前先设 `PYTHONIOENCODING=utf-8` 和 `PYTHONUTF8=1`（Windows 中文乱码时必需）
 - **登录凭证**：`~/.bilibili-cli/credential.json`（首次用先跑 `scripts/bili_learn.py login` 扫码；**不要提交它**）
-- **脚本位置**：本 skill 目录下 `scripts/`（`bili_learn.py`、`qa_sub.py`、`qa_note.py`、`prep_merge.py`），cd 到 skill 目录后运行
+- **脚本位置**：`scripts/`（`bili_learn.py`、`qa_sub.py`、`qa_note.py`、`prep_merge.py`）在**本 SKILL.md 同目录**；下面所有 `scripts/...` 命令都**先 cd 到本 SKILL.md 所在目录**再跑（不用猜路径，就是你现在读的这个文件所在目录）
 - **输出位置**：默认 `桌面\B站字幕\<课程名>\`；想换地方就设环境变量 `BILI_LEARN_OUT`
 
 ## 五步工作流
 
-### 第①步：搜索（B站，按播放量排名）
+### 第⓪步：先看是否已登录（只做一次）
 
 ```bash
-cd <skill 目录>
+python scripts/bili_learn.py status       # 看到 authenticated: true 就直接跳到第①步
+python scripts/bili_learn.py login        # 没登录才跑：生成二维码 scripts/bili_qr.png
+```
+
+- `login` 会打印 `QR_REFRESHED -> <路径>` 并把二维码存成 **`scripts/bili_qr.png`**；
+  **一定要把这张图片展示给用户扫**（能发图就发图，不能就告诉用户打开那个路径），等用户说扫好了再 `status` 确认
+- 扫码成功后凭证存 `~/.bilibili-cli/credential.json`，之后不用再登
+
+### 第①步：搜索（B站，按播放量排名）
+
+（以下命令都在**本 SKILL.md 所在目录**执行）
+
+```bash
 PYTHONIOENCODING=utf-8 PYTHONUTF8=1 \
   python scripts/bili_learn.py search 关键词 [--n 10] [--order click]
 ```
