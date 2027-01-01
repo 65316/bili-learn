@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640">
+  <rect width="1280" height="640" rx="16" fill="#1e1f29"/>
+  <rect width="1280" height="46" rx="16" fill="#282a36"/>
+  <rect y="30" width="1280" height="16" fill="#282a36"/>
+  <circle cx="30" cy="24" r="8" fill="#ff5f56"/>
+  <circle cx="56" cy="24" r="8" fill="#ffbd2e"/>
+  <circle cx="82" cy="24" r="8" fill="#27c93f"/>
+  <text x="640" y="30" text-anchor="middle" font-family="Consolas, monospace" font-size="16" fill="#6272a4">bili-learn — 五步工作流</text>
+  <g font-family="Consolas, 'Courier New', monospace" font-size="19" fill="#f8f8f2">
+    <text x="36" y="90" fill="#50fa7b">$</text><text x="60" y="90">bili_learn.py search "数字逻辑 EDA" --n 10</text>
+    <text x="60" y="122" fill="#8be9fd">关键词「数字逻辑 EDA」· 排序：最多播放 · 命中 1000 个</text>
+    <text x="60" y="152">[1] 《数字逻辑》(数字电路)速成指南</text>
+    <text x="60" y="176" fill="#6272a4">    UP主: 海蓬莱 | 时长: 1133:39 | 播放: 26.3万</text>
+    <text x="60" y="200" fill="#6272a4">    BV号: BV1kv4y1r7Do</text>
+
+    <text x="36" y="250" fill="#50fa7b">$</text><text x="60" y="250">bili_learn.py download BV1A3411z7Mf --p 1-3</text>
+    <text x="60" y="280" fill="#8be9fd">P1 [数电01-课程介绍] 字幕 1865 字  ✅</text>
+    <text x="60" y="304" fill="#8be9fd">P2 [数电02-第1章概述] 字幕 7808 字  ✅</text>
+
+    <text x="36" y="356" fill="#50fa7b">$</text><text x="60" y="356">qa_sub.py 桌面/B站字幕/数电</text>
+    <text x="60" y="386" fill="#50fa7b">✅ P1_数电01-课程介绍.md   无乱码 / 无重复 / 无缺口</text>
+
+    <text x="36" y="438" fill="#50fa7b">$</text><text x="60" y="438">qa_note.py 桌面/B站字幕/数电/_笔记_数制与进制转换.md</text>
+    <text x="60" y="474" fill="#ffb86c">📊 小白可读性评分：100 / 100   等级 S</text>
+    <text x="60" y="504" fill="#6272a4">   A结构 20/20   B小白化 25/25   C引导式 15/15</text>
+    <text x="60" y="528" fill="#6272a4">   D反模板化 15/15   E不跳步 10/10   F篇幅 15/15</text>
+    <text x="60" y="566" fill="#50fa7b">✅ 无扣分项</text>
+  </g>
+</svg>
