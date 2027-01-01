@@ -10,6 +10,7 @@
 [![Python](https://img.shields.io/badge/python-3.10+-3776AB?logo=python&logoColor=white)](README.md#安装)
 [![Agent Skill](https://img.shields.io/badge/agent%20skill-compatible-bd93f9)](#方式-a作为-skill推荐)
 [![Stars](https://img.shields.io/github/stars/65316/bili-learn?color=ff79c6)](https://github.com/65316/bili-learn/stargazers)
+[![Last commit](https://img.shields.io/github/last-commit/65316/bili-learn?color=8be9fd)](https://github.com/65316/bili-learn/commits/master)
 
 [简体中文](README.md) · [English](README.en.md) · [五步工作流](#五步工作流) · [安装](#安装) · [评分卡](#评分卡qa_note)
 
@@ -158,6 +159,15 @@ bili-learn/
 - 搜索结果里的「课程卡片」（无 BV 号）自动略过（抓不了字幕）
 - 字幕是 B 站 AI 字幕原文：**没有标点、一句一行**，写笔记时自己断句
 - 请遵守 B 站使用条款，仅用于个人学习
+
+## 参与
+
+- 有想法 / 发现 bug → 直接开 [Issue](https://github.com/65316/bili-learn/issues)
+- 想加模板 / 修脚本 → fork + PR，细则见 [CONTRIBUTING.md](CONTRIBUTING.md)
+
+## 📈 Star History
+
+[![Star History Chart](https://api.star-history.com/svg?repos=65316/bili-learn&type=Timeline)](https://star-history.com/#65316/bili-learn&Timeline)
 
 ## License
 

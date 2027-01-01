@@ -10,6 +10,7 @@
 [![Python](https://img.shields.io/badge/python-3.10+-3776AB?logo=python&logoColor=white)](README.en.md#install)
 [![Agent Skill](https://img.shields.io/badge/agent%20skill-compatible-bd93f9)](#install)
 [![Stars](https://img.shields.io/github/stars/65316/bili-learn?color=ff79c6)](https://github.com/65316/bili-learn/stargazers)
+[![Last commit](https://img.shields.io/github/last-commit/65316/bili-learn?color=8be9fd)](https://github.com/65316/bili-learn/commits/master)
 
 [简体中文](README.md) · **English** · [Workflow](#five-step-workflow) · [Install](#install) · [Scoring](#scoring-qa_note)
 
@@ -150,6 +151,15 @@ bili-learn/
 - Course cards (no BV id) are skipped — they can't be fetched
 - Subtitles are raw AI transcripts: no punctuation, one sentence per line
 - Respect Bilibili's terms of service; personal study only
+
+## Contributing
+
+- Ideas / bugs → open an [Issue](https://github.com/65316/bili-learn/issues)
+- Templates / script fixes → fork + PR, see [CONTRIBUTING.md](CONTRIBUTING.md)
+
+## 📈 Star History
+
+[![Star History Chart](https://api.star-history.com/svg?repos=65316/bili-learn&type=Timeline)](https://star-history.com/#65316/bili-learn&Timeline)
 
 ## License
 
